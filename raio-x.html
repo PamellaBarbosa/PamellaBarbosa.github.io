@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responda 5 perguntas e veja o que melhorar no perfil do seu negócio.">
+  <title>Raio-X do perfil | Pamella Barbosa</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&display=swap">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #20211f; color: #f2f2ef; font-family: Montserrat, system-ui, sans-serif; line-height: 1.6; }
+    main { max-width: 640px; margin: auto; padding: 32px 20px 56px; }
+    a { color: inherit; }
+    .logo { font-weight: 800; font-size: 22px; text-decoration: none; }
+    .lime, .logo span { color: #b6e51d; }
+    h1 { font-size: clamp(34px, 9vw, 52px); line-height: 1.08; margin: 32px 0 12px; }
+    p { color: #b9bab4; font-weight: 300; }
+    fieldset { border: 1px solid #474943; border-radius: 18px; background: #292a27; margin: 0 0 16px; padding: 20px; }
+    legend { float: left; width: 100%; padding: 0; margin-bottom: 14px; font-weight: 500; }
+    fieldset label { clear: both; display: inline-block; margin: 0 10px 0 0; cursor: pointer; }
+    fieldset label:first-of-type { float: left; }
+    fieldset label:last-of-type { clear: none; }
+    input { position: absolute; opacity: 0; }
+    fieldset span { display: block; border: 1px solid #555850; border-radius: 999px; padding: 8px 26px; }
+    input:checked + span { background: #b6e51d; border-color: #b6e51d; color: #121311; font-weight: 800; }
+    input:focus-visible + span { outline: 2px solid #f2f2ef; outline-offset: 2px; }
+    button, .button { display: inline-block; border: 0; border-radius: 999px; background: #b6e51d; color: #121311; font: 800 15px Montserrat, system-ui, sans-serif; padding: 15px 26px; cursor: pointer; text-decoration: none; }
+    #resultado { border-top: 1px solid #474943; margin-top: 36px; padding-top: 24px; }
+    #nota { font-size: 56px; font-weight: 800; margin: 0; color: #b6e51d; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="logo" href="index.html">PB<span>.</span></a>
+    <h1>Raio-X do <span class="lime">perfil</span></h1>
+    <p>Responda 5 perguntas sobre o perfil do seu negócio e veja o que melhorar primeiro. Nada é salvo ou enviado.</p>
+
+    <form id="quiz"></form>
+
+    <section id="resultado" hidden aria-live="polite">
+      <p id="nota"></p>
+      <h2 id="titulo"></h2>
+      <ul id="dicas"></ul>
+      <p>Quer ajuda para colocar isso em prática?</p>
+      <a class="button" href="https://linkedin.com/in/pamella-barbosa-479a55226" target="_blank" rel="noopener noreferrer">Falar comigo no LinkedIn ↗</a>
+    </section>
+  </main>
+
+  <script>
+    const perguntas = [
+      ["Sua bio diz o que você vende e para quem?", "Reescreva a bio dizendo o que você vende, para quem e como pedir."],
+      ["O perfil tem um link para fazer pedido ou contato?", "Coloque na bio um link direto para pedido ou conversa."],
+      ["Seus produtos ou serviços estão em um catálogo?", "Monte um catálogo simples, com foto, nome e preço."],
+      ["Você postou algum Reels nos últimos 30 dias?", "Grave um Reels curto mostrando o produto ou os bastidores."],
+      ["Você sabe quantos pedidos vêm do seu perfil?", "Anote a origem de cada pedido para saber o que funciona."]
+    ];
+    const quiz = document.getElementById("quiz");
+    const resultado = document.getElementById("resultado");
+
+    quiz.innerHTML = perguntas.map((p, i) => `
+      <fieldset>
+        <legend>${i + 1}. ${p[0]}</legend>
+        <label><input type="radio" name="q${i}" value="1" required><span>Sim</span></label>
+        <label><input type="radio" name="q${i}" value="0"><span>Não</span></label>
+      </fieldset>`).join("") + '<button type="submit">Ver meu resultado</button>';
+
+    quiz.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const faltam = perguntas.filter((_, i) => quiz.elements["q" + i].value === "0");
+      const pontos = perguntas.length - faltam.length;
+      document.getElementById("nota").textContent = pontos + "/5";
+      document.getElementById("titulo").textContent =
+        pontos === 5 ? "Base bem montada!" : pontos >= 3 ? "Bom caminho, com ajustes a fazer." : "Há muito espaço para crescer.";
+      document.getElementById("dicas").innerHTML = faltam.length
+        ? faltam.slice(0, 3).map((p) => `<li>${p[1]}</li>`).join("")
+        : "<li>Agora acompanhe os números todo mês e teste um conteúdo novo por vez.</li>";
+      resultado.hidden = false;
+      resultado.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
