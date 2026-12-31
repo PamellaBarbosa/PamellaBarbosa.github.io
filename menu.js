@@ -5,25 +5,36 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .menu-toggle { display: none; }
-    @media (max-width: 1000px) {
-      header.header { position: relative; }
-      header.header .menu-toggle {
-        display: flex; flex-direction: column; justify-content: center; align-items: center;
-        gap: 5px; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer;
-      }
-      .menu-toggle span { width: 24px; height: 2px; background: #f2f2ef; transition: transform .2s, opacity .2s; }
-      .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-      .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-      .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-      header.header nav {
-        display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 20;
-        flex-direction: column; gap: 0; padding: 8px 20px; font-size: 16px;
-        background: #292a27; border: 1px solid #474943; border-radius: 0 0 18px 18px;
-      }
-      header.header nav.open { display: flex; }
-      header.header nav a { padding: 12px 0; }
+    body { padding-top: 69px; }
+    [id] { scroll-margin-top: 69px; }
+    header.header {
+      position: fixed; top: 0; left: 0; right: 0; width: auto; margin: 0; z-index: 30;
+      padding: 12px max(20px, calc((100% - 1240px) / 2)); background: var(--bg);
     }
+    header.header .menu-toggle {
+      display: grid; place-content: center; gap: 4px; width: 36px; height: 36px; padding: 0;
+      background: none; border: 1px solid var(--line); border-radius: 50%; cursor: pointer;
+    }
+    .menu-toggle span { display: block; width: 15px; height: 2px; background: var(--text); transition: transform .2s, opacity .2s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    header.header nav {
+      display: none; position: absolute; top: 100%; right: max(20px, calc((100% - 1240px) / 2));
+      min-width: 240px; flex-direction: column; gap: 0; padding: 8px 24px; font-size: 16px;
+      background: var(--black); border: 1px solid var(--line); border-radius: 18px;
+    }
+    header.header nav.open { display: flex; }
+    header.header nav a { padding: 12px 0; }
+    footer.site-foot {
+      width: auto; margin: 0; padding: 32px max(20px, calc((100% - 1240px) / 2));
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px;
+      background: var(--black); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
+    }
+    .site-foot p { margin: 0; line-height: 1.8; }
+    .site-foot strong { color: var(--text); }
+    .site-foot .logo { font-size: 28px; }
+    .site-foot .links { display: flex; gap: 24px; }
   `;
   document.head.appendChild(style);
 
@@ -43,4 +54,15 @@
   button.addEventListener("click", () => set(!nav.classList.contains("open")));
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+
+  /* Rodapé igual ao do site de serviços, em todas as páginas com o menu */
+  const footer = document.querySelector("footer");
+  if (footer) {
+    footer.className = "site-foot";
+    footer.innerHTML = `
+      <a class="logo" href="index.html">PB<span>.</span></a>
+      <p><strong>Pâmella Barbosa</strong><br>Dados &amp; Digital</p>
+      <p>Fortaleza/CE</p>
+      <p class="links"><a href="index.html#contato">Contato</a><a href="https://pamellabarbosa.github.io/dados-digital/">Serviços</a></p>`;
+  }
 })();
